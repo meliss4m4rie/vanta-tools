@@ -1,1 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANTA-TOOLS // meliss4m4rie</title>
+  <style>
+    :root {
+      --bg: #05000a;
+      --panel: #0c0014;
+      --pink: #ff2a85;
+      --cyan: #00f0ff;
+      --mint: #00ff9d;
+      --purple: #9d4edd;
+      --text: #e8e0f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Courier New", Courier, monospace;
+      display: flex;
+      justify-content: center;
+    }
+    .window {
+      width: 100%;
+      max-width: 760px;
+      background: var(--panel);
+      border: 1px solid var(--purple);
+      box-shadow: 0 0 18px rgba(157, 78, 221, 0.25);
+    }
+    .titlebar {
+      background: linear-gradient(90deg, #1a002b, #36004d);
+      border-bottom: 1px solid var(--purple);
+      padding: 0.5rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--cyan);
+    }
+    .content { padding: 1.5rem; }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.4rem;
+      color: var(--pink);
+      letter-spacing: 1px;
+    }
+    .sub {
+      margin: 0 0 1.5rem;
+      font-size: 0.9rem;
+      color: var(--mint);
+    }
+    h2 {
+      font-size: 1rem;
+      color: var(--cyan);
+      border-bottom: 1px dashed var(--purple);
+      padding-bottom: 0.3rem;
+      margin-top: 1.5rem;
+    }
+    ul { list-style: none; padding: 0; margin: 0.75rem 0; }
+    li {
+      padding: 0.55rem 0.7rem;
+      margin-bottom: 0.5rem;
+      background: #000000;
+      border-left: 3px solid var(--pink);
+    }
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a:hover { color: var(--mint); text-decoration: underline; }
+    .desc { display: block; font-size: 0.85rem; color: #b8aacf; margin-top: 0.2rem; }
+  </style>
+</head>
+<body>
+  <div class="window">
+    <div class="titlebar">
+      <span>[SYS://VANTA-TOOLS.EXE]</span>
+      <span>_ □ ×</span>
+    </div>
+    <div class="content">
+      <h1>◈ VANTA TOOLS</h1>
+      <p class="sub">Offline-ready HTML utilities, scripts &amp; APKs by Empress Vanta // Zero ads · Zero telemetry</p>
 
+      <h2>✦ LOCAL HTML UTILITIES</h2>
+      <ul>
+        <li>
+          <a href="https://github.com/meliss4m4rie/vanta-tools/tree/main/html-tools">Browse /html-tools Folder</a>
+          <span class="desc">Standalone single-file HTML tools — add direct links here as you upload them.</span>
+        </li>
+      </ul>
+
+      <h2>✦ RELEASES &amp; REPOS</h2>
+      <ul>
+        <li>
+          <a href="https://github.com/meliss4m4rie/vanta-tools/releases">Android APKs &amp; Desktop Builds (Releases)</a>
+          <span class="desc">Download compiled .apk and .exe packages.</span>
+        </li>
+        <li>
+          <a href="https://github.com/meliss4m4rie/awesome-digital-hoard">Awesome Digital Hoard</a>
+          <span class="desc">Curated Y2K pixel art, indie-web, and FOSS directory.</span>
+        </li>
+        <li>
+          <a href="https://empressvanta.neocities.org">Empress Vanta Portal</a>
+          <span class="desc">Main Neocities site and Y2K dollmakers.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
