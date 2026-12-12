@@ -3,112 +3,460 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VANTA-TOOLS // meliss4m4rie</title>
+  <title>VANTA TOOLS // Empress Vanta</title>
   <style>
     :root {
-      --bg: #05000a;
-      --panel: #0c0014;
+      --bg-base: #05000a;
+      --bg-card: rgba(12, 0, 20, 0.78);
+      --bg-tile: rgba(20, 4, 34, 0.72);
+      --bg-tile-hover: rgba(34, 8, 56, 0.9);
+      --border: rgba(157, 78, 221, 0.35);
+      --border-glow: rgba(0, 240, 255, 0.55);
       --pink: #ff2a85;
       --cyan: #00f0ff;
       --mint: #00ff9d;
       --purple: #9d4edd;
-      --text: #e8e0f5;
+      --text-main: #f3ecff;
+      --text-muted: #b3a2cc;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      margin: 0;
-      padding: 2rem 1rem;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Courier New", Courier, monospace;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 42, 133, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(0, 240, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(157, 78, 221, 0.16), transparent 45%),
+        linear-gradient(rgba(157, 78, 221, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(157, 78, 221, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      padding: 2.25rem 1.25rem 4rem;
       display: flex;
       justify-content: center;
     }
-    .window {
+
+    .shell {
       width: 100%;
-      max-width: 760px;
-      background: var(--panel);
-      border: 1px solid var(--purple);
-      box-shadow: 0 0 18px rgba(157, 78, 221, 0.25);
-    }
-    .titlebar {
-      background: linear-gradient(90deg, #1a002b, #36004d);
-      border-bottom: 1px solid var(--purple);
-      padding: 0.5rem 0.85rem;
+      max-width: 920px;
       display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Glass Window Frame */
+    .window {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .titlebar {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--cyan);
+      padding: 0.7rem 1.1rem;
+      background: linear-gradient(90deg, rgba(32, 4, 52, 0.9), rgba(14, 0, 26, 0.9));
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
-    .content { padding: 1.5rem; }
+
+    .titlebar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint);
+    }
+
+    .win-controls {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .win-controls span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      opacity: 0.85;
+    }
+    .win-controls .c-min { background: var(--cyan); }
+    .win-controls .c-max { background: var(--purple); }
+    .win-controls .c-cls { background: var(--pink); }
+
+    /* Hero Header */
+    .hero {
+      padding: 1.75rem 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
     h1 {
-      margin: 0 0 0.4rem;
-      font-size: 1.4rem;
-      color: var(--pink);
-      letter-spacing: 1px;
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #ffffff 0%, var(--pink) 55%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .sub {
-      margin: 0 0 1.5rem;
-      font-size: 0.9rem;
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .badge {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 255, 157, 0.35);
+      background: rgba(0, 255, 157, 0.08);
       color: var(--mint);
     }
-    h2 {
-      font-size: 1rem;
+
+    .badge.alt {
+      border-color: rgba(255, 42, 133, 0.4);
+      background: rgba(255, 42, 133, 0.1);
+      color: var(--pink);
+    }
+
+    .tagline {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 68ch;
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.75rem;
+      background: rgba(5, 0, 10, 0.45);
+      border-top: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.38rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      border-color: var(--cyan);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, rgba(255, 42, 133, 0.22), rgba(0, 240, 255, 0.18));
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+    }
+
+    /* Section Grid */
+    .section-body {
+      padding: 1.5rem 1.75rem 1.75rem;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
       color: var(--cyan);
-      border-bottom: 1px dashed var(--purple);
-      padding-bottom: 0.3rem;
-      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
-    ul { list-style: none; padding: 0; margin: 0.75rem 0; }
-    li {
-      padding: 0.55rem 0.7rem;
-      margin-bottom: 0.5rem;
-      background: #000000;
-      border-left: 3px solid var(--pink);
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
     }
-    a {
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1.15rem;
+      border-radius: 12px;
+      background: var(--bg-tile);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-tile-hover);
+      border-color: var(--border-glow);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 16px rgba(0, 240, 255, 0.15);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #ffffff;
+    }
+
+    .card:hover .card-title {
+      color: var(--cyan);
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(157, 78, 221, 0.2);
+      border: 1px solid rgba(157, 78, 221, 0.45);
+      color: #e2c6ff;
+      white-space: nowrap;
+    }
+
+    .pill.html { border-color: rgba(0, 240, 255, 0.45); color: var(--cyan); background: rgba(0, 240, 255, 0.1); }
+    .pill.apk  { border-color: rgba(0, 255, 157, 0.45); color: var(--mint); background: rgba(0, 255, 157, 0.1); }
+    .pill.site { border-color: rgba(255, 42, 133, 0.45); color: var(--pink); background: rgba(255, 42, 133, 0.1); }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .card-foot {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.35rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 0.5rem;
+    }
+
+    .footer a {
       color: var(--cyan);
       text-decoration: none;
-      font-weight: bold;
     }
-    a:hover { color: var(--mint); text-decoration: underline; }
-    .desc { display: block; font-size: 0.85rem; color: #b8aacf; margin-top: 0.2rem; }
+    .footer a:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="window">
-    <div class="titlebar">
-      <span>[SYS://VANTA-TOOLS.EXE]</span>
-      <span>_ □ ×</span>
-    </div>
-    <div class="content">
-      <h1>◈ VANTA TOOLS</h1>
-      <p class="sub">Offline-ready HTML utilities, scripts &amp; APKs by Empress Vanta // Zero ads · Zero telemetry</p>
+  <main class="shell">
+    <!-- Top Window -->
+    <section class="window">
+      <div class="titlebar">
+        <div class="titlebar-left">
+          <span class="status-dot"></span>
+          <span>SYS://VANTA-TOOLS.EXE — meliss4m4rie.github.io/vanta-tools</span>
+        </div>
+        <div class="win-controls">
+          <span class="c-min"></span>
+          <span class="c-max"></span>
+          <span class="c-cls"></span>
+        </div>
+      </div>
 
-      <h2>✦ LOCAL HTML UTILITIES</h2>
-      <ul>
-        <li>
-          <a href="https://github.com/meliss4m4rie/vanta-tools/tree/main/html-tools">Browse /html-tools Folder</a>
-          <span class="desc">Standalone single-file HTML tools — add direct links here as you upload them.</span>
-        </li>
-      </ul>
+      <div class="hero">
+        <div class="hero-top">
+          <h1>◈ VANTA TOOLS</h1>
+          <div class="badges">
+            <span class="badge">● OFFLINE-READY</span>
+            <span class="badge alt">SHADOW0 // NO ADS · NO TELEMETRY</span>
+          </div>
+        </div>
+        <p class="tagline">
+          Standalone single-file HTML utilities, local scripts, and custom Android builds crafted by Empress Vanta. Run directly in-browser or save locally for 100% offline use.
+        </p>
+      </div>
 
-      <h2>✦ RELEASES &amp; REPOS</h2>
-      <ul>
-        <li>
-          <a href="https://github.com/meliss4m4rie/vanta-tools/releases">Android APKs &amp; Desktop Builds (Releases)</a>
-          <span class="desc">Download compiled .apk and .exe packages.</span>
-        </li>
-        <li>
-          <a href="https://github.com/meliss4m4rie/awesome-digital-hoard">Awesome Digital Hoard</a>
-          <span class="desc">Curated Y2K pixel art, indie-web, and FOSS directory.</span>
-        </li>
-        <li>
-          <a href="https://empressvanta.neocities.org">Empress Vanta Portal</a>
-          <span class="desc">Main Neocities site and Y2K dollmakers.</span>
-        </li>
-      </ul>
-    </div>
-  </div>
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-filter="all">All (5)</button>
+          <button class="tab-btn" data-filter="html">HTML Tools</button>
+          <button class="tab-btn" data-filter="apps">Apps &amp; Releases</button>
+          <button class="tab-btn" data-filter="hubs">Portals &amp; Lists</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards Window -->
+    <section class="window">
+      <div class="section-body">
+        <div class="section-label">✦ LAUNCHER DIRECTORY</div>
+
+        <div class="grid" id="tool-grid">
+          <!-- HTML Tools Folder -->
+          <a class="card" data-cat="html" href="https://github.com/meliss4m4rie/vanta-tools/tree/main/html-tools">
+            <div>
+              <div class="card-head">
+                <span class="card-title">/html-tools Directory</span>
+                <span class="pill html">HTML</span>
+              </div>
+              <p class="card-desc">Browse all single-file local HTML utilities stored in the repository.</p>
+            </div>
+            <div class="card-foot">
+              <span>OPEN FOLDER</span>
+              <span>↗</span>
+            </div>
+          </a>
+
+          <!-- Dollmaker Studio / Pocket -->
+          <a class="card" data-cat="apps" href="https://github.com/meliss4m4rie/empressvanta/releases/tag/v1.1.0">
+            <div>
+              <div class="card-head">
+                <span class="card-title">Y2K Dollmaker Studio &amp; Pocket</span>
+                <span class="pill apk">EXE · APK</span>
+              </div>
+              <p class="card-desc">Desktop Windows &amp; Android dress-up dollmaker and roommaker builds.</p>
+            </div>
+            <div class="card-foot">
+              <span>RELEASE v1.1.0</span>
+              <span>↗</span>
+            </div>
+          </a>
+
+          <!-- Vanta Tools Releases -->
+          <a class="card" data-cat="apps" href="https://github.com/meliss4m4rie/vanta-tools/releases">
+            <div>
+              <div class="card-head">
+                <span class="card-title">Vanta Tools Releases</span>
+                <span class="pill apk">APK · BUILD</span>
+              </div>
+              <p class="card-desc">Compiled Android APKs, standalone binaries, and packaged utilities.</p>
+            </div>
+            <div class="card-foot">
+              <span>VIEW RELEASES</span>
+              <span>↗</span>
+            </div>
+          </a>
+
+          <!-- Awesome Digital Hoard -->
+          <a class="card" data-cat="hubs" href="https://github.com/meliss4m4rie/awesome-digital-hoard">
+            <div>
+              <div class="card-head">
+                <span class="card-title">Awesome Digital Hoard</span>
+                <span class="pill">AWESOME</span>
+              </div>
+              <p class="card-desc">Curated Y2K pixel art, Android FOSS APKs, RSS sources, and local-first tools.</p>
+            </div>
+            <div class="card-foot">
+              <span>GITHUB REPO</span>
+              <span>↗</span>
+            </div>
+          </a>
+
+          <!-- Empress Vanta Neocities -->
+          <a class="card" data-cat="hubs" href="https://empressvanta.neocities.org">
+            <div>
+              <div class="card-head">
+                <span class="card-title">Empress Vanta Portal</span>
+                <span class="pill site">NEOCITIES</span>
+              </div>
+              <p class="card-desc">Main indie-web home, pixel dollz shrines, roommakers, and link buttons.</p>
+            </div>
+            <div class="card-foot">
+              <span>ENTER SITE</span>
+              <span>↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      ◈ EMPRESS VANTA // <a href="https://github.com/meliss4m4rie">github.com/meliss4m4rie</a>
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
